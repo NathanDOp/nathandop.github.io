@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nathan D'Agostino — Case Study: EventsAir-Importer</title>
+<title>Nathan D'Agostino — Case Study: The Overseer Project</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -259,7 +259,7 @@
   <header class="page-head">
     <div class="eyebrow">case-study / 001</div>
     <h1 class="name">Nathan D'Agostino</h1>
-    <div class="role">Software Developer — Backend &amp; Systems Integration</div>
+    <div class="role">Software Developer — Web Development, Full-Stack &amp; Systems Integration</div>
     <div class="contact-row">
       <a href="mailto:nathandagostino2@gmail.com">nathandagostino2@gmail.com</a>
       <span class="sep">/</span>
@@ -271,16 +271,15 @@
 
   <article class="study">
     <div class="study-head">
-      <span class="tag">Internal Tooling</span>
-      <h2 class="study-title">Extending the EventsAir&#8209;Importer: Universal Third&#8209;Party Config Sync</h2>
-      <div class="meta-line"><strong>Digital Motion Event Technology</strong> — Software Developer, 2025</div>
+      <span class="tag">Computer Vision · Capstone</span>
+      <h2 class="study-title">The Overseer Project: Real&#8209;Time License Plate &amp; Text Recognition for Drone Camera Feeds</h2>
+      <div class="meta-line"><strong>In partnership with Lee County Sheriff's Office</strong> — Senior Capstone, Florida Gulf Coast University, 2024&ndash;2025</div>
       <div class="stack-chips">
         <span class="chip">Python</span>
-        <span class="chip">Ruby on Rails</span>
+        <span class="chip">YOLOv8</span>
+        <span class="chip">EasyOCR</span>
         <span class="chip">Docker</span>
-        <span class="chip">Kubernetes</span>
-        <span class="chip">Redis</span>
-        <span class="chip">PostgreSQL</span>
+        <span class="chip">Computer Vision</span>
       </div>
     </div>
 
@@ -288,80 +287,79 @@
 
       <section class="block">
         <h3 class="block-title"><span class="num">01</span> The Situation</h3>
-        <p>The EventsAir-Importer is an internal tool used company-wide to move event and client configuration data into EventsAir ahead of client events &mdash; including API keys, event definitions, and the UIDs and fields tied to each one.</p>
-        <p>Before this addition, connecting EventsAir to a given third-party service (like PheedLoop) meant exporting that configuration to Excel and either entering it manually or running it through the existing importer, which didn't handle every case consistently and often needed rework. With 2&ndash;3 client events running concurrently per month, each on a hard deployment deadline, that inconsistency turned into repeated manual cleanup rather than a one-time cost.</p>
+        <p>Identifying a vehicle of interest today usually means a high-speed pursuit: an officer spots a plate, the driver doesn't stop, and the chase itself becomes the highest-risk part of the encounter, for the officer, the driver, and anyone else on the road.</p>
+        <p>Working with the Lee County Sheriff's Office, my capstone team set out to build a non-pursuit path to the same outcome: identify a vehicle from a live camera feed, in real time, without anyone needing to close the distance to read a plate by eye.</p>
       </section>
 
       <section class="block">
         <h3 class="block-title"><span class="num">02</span> What I Built</h3>
-        <p>I added support for importing API keys, event definitions, and UID-to-field mappings directly into the importer, along with a new integration point so it could connect to third-party services like PheedLoop without the Excel export/manual-entry step in between.</p>
+        <p>I designed and built a real-time OCR pipeline that detects and extracts license plate and text data directly from live video feeds, using YOLOv8 for detection and EasyOCR for text extraction. The pipeline is containerized with Docker for deployment on Auterion-powered police drone camera systems, with the architecture also built to support fixed traffic camera feeds.</p>
+        <p>On top of the detection pipeline, I built the image-processing workflows that capture, store, and surface identified text so it's usable for an investigation rather than just logged and forgotten.</p>
       </section>
 
       <section class="block">
         <h3 class="block-title"><span class="num">03</span> How It Works</h3>
-        <p>The importer runs in Docker containers orchestrated with Kubernetes, so the new mapping module could be built and tested as its own piece before being wired into the main import flow.</p>
+        <p>The pipeline runs as a containerized Docker service so it can be deployed directly on drone hardware. Detection and text extraction are split into two stages, which kept each stage testable on its own before wiring them into the full pipeline.</p>
 
         <div class="diagram-wrap">
-          <svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Data flow diagram: third-party service through the EventsAir-Importer into EventsAir">
+          <svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Data flow diagram: live video feed through the OCR pipeline to investigator access">
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M0,0 L10,5 L0,10 z" fill="#D0873F"></path>
               </marker>
             </defs>
 
-            <!-- Third party -->
-            <rect x="20" y="20" width="180" height="54" rx="3" fill="none" stroke="#3A4E6A" stroke-width="1.2"></rect>
-            <text x="110" y="42" text-anchor="middle" fill="#E7ECF2" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Third-Party Service</text>
-            <text x="110" y="60" text-anchor="middle" fill="#8CA0BA" font-family="JetBrains Mono, monospace" font-size="10">e.g. PheedLoop</text>
+            <!-- Source feed -->
+            <rect x="20" y="20" width="300" height="54" rx="3" fill="none" stroke="#3A4E6A" stroke-width="1.2"></rect>
+            <text x="170" y="42" text-anchor="middle" fill="#E7ECF2" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Live Video Feed</text>
+            <text x="170" y="60" text-anchor="middle" fill="#8CA0BA" font-family="JetBrains Mono, monospace" font-size="10">drone camera / traffic camera</text>
 
-            <!-- arrow down to importer -->
-            <line x1="110" y1="74" x2="110" y2="106" stroke="#D0873F" stroke-width="1.4" marker-end="url(#arrow)" stroke-dasharray="4 3"></line>
-            <text x="122" y="94" fill="#8CA0BA" font-family="JetBrains Mono, monospace" font-size="9.5">API keys / UID mappings</text>
+            <!-- arrow down to pipeline -->
+            <line x1="170" y1="74" x2="170" y2="106" stroke="#D0873F" stroke-width="1.4" marker-end="url(#arrow)" stroke-dasharray="4 3"></line>
+            <text x="182" y="94" fill="#8CA0BA" font-family="JetBrains Mono, monospace" font-size="9.5">frames</text>
 
-            <!-- Importer box -->
-            <rect x="20" y="108" width="340" height="112" rx="3" fill="#0F1B2B" stroke="#D0873F" stroke-width="1.4"></rect>
-            <text x="36" y="128" fill="#D0873F" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">EventsAir-Importer</text>
-            <text x="36" y="142" fill="#8CA0BA" font-family="JetBrains Mono, monospace" font-size="9.5">Python / Rails</text>
+            <!-- Pipeline container box -->
+            <rect x="20" y="108" width="340" height="120" rx="3" fill="#0F1B2B" stroke="#D0873F" stroke-width="1.4"></rect>
+            <text x="36" y="128" fill="#D0873F" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">OCR Pipeline</text>
+            <text x="36" y="142" fill="#8CA0BA" font-family="JetBrains Mono, monospace" font-size="9.5">Python, containerized with Docker</text>
 
-            <rect x="36" y="152" width="150" height="30" rx="2" fill="#16273D" stroke="#D0873F" stroke-width="1"></rect>
-            <text x="111" y="171" text-anchor="middle" fill="#E7ECF2" font-family="JetBrains Mono, monospace" font-size="10">Config/UID mapping</text>
-            <text x="111" y="182" text-anchor="middle" fill="#D0873F" font-family="JetBrains Mono, monospace" font-size="8.5">(added)</text>
+            <rect x="36" y="154" width="140" height="46" rx="2" fill="#16273D" stroke="#D0873F" stroke-width="1"></rect>
+            <text x="106" y="173" text-anchor="middle" fill="#E7ECF2" font-family="JetBrains Mono, monospace" font-size="10">YOLOv8</text>
+            <text x="106" y="187" text-anchor="middle" fill="#8CA0BA" font-family="JetBrains Mono, monospace" font-size="9">detection</text>
 
-            <rect x="200" y="152" width="70" height="30" rx="2" fill="#16273D" stroke="#3A4E6A" stroke-width="1"></rect>
-            <text x="235" y="171" text-anchor="middle" fill="#8CA0BA" font-family="JetBrains Mono, monospace" font-size="10">Redis</text>
+            <line x1="176" y1="177" x2="196" y2="177" stroke="#D0873F" stroke-width="1.4" marker-end="url(#arrow)"></line>
 
-            <rect x="284" y="152" width="60" height="30" rx="2" fill="#16273D" stroke="#3A4E6A" stroke-width="1"></rect>
-            <text x="314" y="171" text-anchor="middle" fill="#8CA0BA" font-family="JetBrains Mono, monospace" font-size="9.5">Postgres</text>
+            <rect x="200" y="154" width="140" height="46" rx="2" fill="#16273D" stroke="#D0873F" stroke-width="1"></rect>
+            <text x="270" y="173" text-anchor="middle" fill="#E7ECF2" font-family="JetBrains Mono, monospace" font-size="10">EasyOCR</text>
+            <text x="270" y="187" text-anchor="middle" fill="#8CA0BA" font-family="JetBrains Mono, monospace" font-size="9">text extraction</text>
 
-            <!-- arrow down to EventsAir -->
-            <line x1="190" y1="220" x2="190" y2="234" stroke="#D0873F" stroke-width="1.4" marker-end="url(#arrow)"></line>
+            <!-- arrow down to storage -->
+            <line x1="190" y1="228" x2="190" y2="252" stroke="#D0873F" stroke-width="1.4" marker-end="url(#arrow)"></line>
 
-            <!-- EventsAir -->
-            <rect x="60" y="236" width="260" height="0" fill="none"></rect>
+            <!-- Storage -->
+            <rect x="60" y="254" width="260" height="44" rx="3" fill="none" stroke="#3A4E6A" stroke-width="1.2"></rect>
+            <text x="190" y="280" text-anchor="middle" fill="#E7ECF2" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Capture, Store &amp; Surface Workflow</text>
           </svg>
           <svg viewBox="0 0 640 60" xmlns="http://www.w3.org/2000/svg" style="margin-top:-8px;">
-            <rect x="90" y="6" width="180" height="46" rx="3" fill="none" stroke="#3A4E6A" stroke-width="1.2"></rect>
-            <text x="180" y="34" text-anchor="middle" fill="#E7ECF2" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">EventsAir</text>
+            <rect x="70" y="6" width="220" height="46" rx="3" fill="none" stroke="#3A4E6A" stroke-width="1.2"></rect>
+            <text x="180" y="30" text-anchor="middle" fill="#E7ECF2" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Investigator Access</text>
+            <text x="180" y="44" text-anchor="middle" fill="#8CA0BA" font-family="JetBrains Mono, monospace" font-size="9.5">identified text surfaced for review</text>
           </svg>
         </div>
-        <div class="diagram-caption">config &amp; mapping data flow — added module highlighted in copper</div>
+        <div class="diagram-caption">video feed → detection → text extraction → investigator-facing storage</div>
       </section>
 
       <section class="block">
         <h3 class="block-title"><span class="num">04</span> Why This Approach</h3>
-        <p>The goal wasn't to solve for PheedLoop specifically &mdash; it was to make the importer able to connect to any third-party service EventsAir needed to talk to, not just the ones it already supported. Building the config/UID mapping as a general-purpose layer, rather than a one-off integration, meant the next new third-party service wouldn't need its own custom import path; it could plug into the same structure.</p>
+        <p>The goal wasn't to solve for drone footage specifically &mdash; it was to build an architecture that could sit on more than one camera source. Separating detection (YOLOv8) from text extraction (EasyOCR) into distinct stages, and containerizing the whole pipeline with Docker, meant the same system could support fixed traffic cameras as well as drone feeds without a rebuild, and each stage could be tuned or swapped independently as accuracy needs changed.</p>
       </section>
 
       <section class="block">
         <h3 class="block-title"><span class="num">05</span> Result</h3>
-        <p>Import time dropped, and a recurring manual/Excel step was removed for every event using a new third-party connection. Since the importer is used company-wide across nearly all cross-platform clients, that time savings compounds across the whole team rather than just one project.</p>
-        <div class="result-figure">
-          <span class="num">&minus;10%</span>
-          <span class="label">import time, manual vs. automated &mdash; measured across the 20 most recent imports</span>
-        </div>
+        <p>The pipeline gives officers a working non-pursuit path to identifying a vehicle from a live feed, reducing reliance on high-risk, high-speed chases to get the same information. The architecture also generalizes beyond the drone use case it was built for, so the same detection-and-extraction pipeline can support fixed traffic camera feeds without redesigning the system.</p>
       </section>
 
-      <div class="note">EventLink and the EventsAir-Importer are internal tools; the codebase itself isn't public. This write-up describes the problem, my specific contribution, and the reasoning behind it.</div>
+      <div class="note">Built as a senior capstone project with the Lee County Sheriff's Office as project partner. No real license plate, vehicle, or subject data is shown or referenced in this write-up.</div>
 
     </div>
   </article>
